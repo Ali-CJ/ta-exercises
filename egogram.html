@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Egogram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, warm, reflective; a classroom self-awareness exercise.
+   IDEA: Dusay's hand-drawn egogram, five bars of differing height.
+   PICTURE: the egogram itself, drawn live as students move the sliders; it stays in view.
+   COLOUR and TYPE: white / deep ink; plum CP, violet NP, teal A, coral FC, amber AC. Lexend + Atkinson Hyperlegible.
+   LAYOUT: one column; sticky chart, five slider cards, then reflection and revision notes. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#11171b);--ink:light-dark(#1b2329,#e9eef0);--soft:light-dark(#5a666e,#a3b0b7);
+--line:light-dark(#e3e8eb,#26323a);--card:light-dark(#f5f7f8,#18222a);
+--cp:light-dark(#6d2f8e,#c08ae0);--np:light-dark(#b0569e,#f09ad8);--a:light-dark(#0e7c78,#46c6bf);--fc:light-dark(#d4532f,#ff8a66);--ac:light-dark(#b7791f,#f2b84b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,7vw,46px)}h2{font-size:25px;margin-top:34px}h3{font-size:19px}
+.wrap{max-width:680px;margin:0 auto;padding:clamp(20px,4vw,44px) 18px 56px}
+.muted{color:var(--soft)}
+.chartbox{position:sticky;top:0;z-index:2;background:var(--bg);padding:24px 0 8px;border-bottom:1px solid var(--line);margin:0 -18px;padding-inline:18px}
+.chart{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;height:clamp(130px,26vh,220px);align-items:end;border-bottom:2px solid var(--ink);position:relative}
+.chart::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to top,transparent 0,transparent calc(20% - 1px),var(--line) calc(20% - 1px),var(--line) 20%);pointer-events:none}
+.col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.col i{display:block;border-radius:8px 8px 0 0;transition:height .2s}
+.col b{position:absolute;left:0;right:0;text-align:center;font:700 15px Lexend,sans-serif}
+.labels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;font:700 15px Lexend,sans-serif;text-align:center;margin-top:6px}
+.card{background:var(--card);border-radius:16px;padding:16px 16px 12px;margin:16px 0;border-left:7px solid}
+.card h3{display:flex;justify-content:space-between;gap:10px;margin-bottom:.3em}
+.card h3 span{white-space:nowrap;font-size:17px}
+.card p{margin:.3em 0;font-size:16px}
+input[type=range]{width:100%;height:44px;margin:6px 0 0;cursor:pointer}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.tip{background:var(--card);border-radius:14px;padding:12px 16px;font-size:16px}
+.btn{font:600 17px Lexend,system-ui,sans-serif;min-height:52px;padding:12px 22px;border-radius:14px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.summary{font:600 19px/1.4 Lexend,sans-serif;margin:8px 0}
+ul.q{padding-left:1.2em}ul.q li{margin:.5em 0}
+.room{background:light-dark(#e2f3f2,#14302f);border-radius:16px;padding:16px 18px;margin:20px 0}
+@media(prefers-reduced-motion:reduce){.col i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>My egogram</h1>
+  <p>An egogram is a quick picture of how much of your energy goes into each ego state. It was devised by John Dusay, a colleague of Eric Berne. Read each description, then move the slider to show how much you <strong>use</strong> that ego state in everyday life. Go with your gut. There's no right shape.</p>
+  <p class="tip"><strong>Tip:</strong> start with the ego state you think you use <em>most</em>, then the one you use <em>least</em>, then set the others in relation to those two.</p>
+
+  <div class="chartbox" aria-hidden="true">
+    <div class="chart" id="chart"></div>
+    <div class="labels" id="labels"></div>
+  </div>
+
+  <div id="cards"></div>
+
+  <h2>What does my egogram show?</h2>
+  <p class="summary" id="summary"></p>
+  <p>A tall bar isn't good and a short one isn't bad. Each ego state has helpful and unhelpful forms, and what matters is whether you can use the right one at the right time.</p>
+  <h3>Questions to reflect on</h3>
+  <ul class="q">
+    <li>Which bar would you most like to raise? Dusay's <strong>constancy hypothesis</strong> says that when one ego state increases, another has to decrease, because we only have so much psychological energy. Raising your lowest bar is often the easiest way to bring down one that's too high.</li>
+    <li>Would your egogram look different at work, at home, or with your family?</li>
+    <li>If someone who knows you well drew your egogram, would it match yours?</li>
+    <li>As a counsellor, which ego states do you want available in the room with a client? Which ones might a client pull you into?</li>
+  </ul>
+  <div class="room"><h3>In the room</h3><p style="margin:0">Compare shapes with the people around you. Your tutor may ask you to stand by your <strong>tallest bar</strong>. Notice how differently people in the same group spend their energy.</p></div>
+
+  <div class="actions"><button class="btn" id="copy">Copy my egogram</button><button class="btn ghost" id="reset">Reset</button></div>
+  <p class="muted" style="font-size:15px" id="copied">To keep it, take a screenshot of the chart, or tap Copy and paste it into your notes. Your settings stay on this phone, so this link will show them again later.</p>
+
+  <h2>Revision notes</h2>
+  <p>Eric Berne described three <strong>ego states</strong>, each a consistent pattern of thinking, feeling and behaving: <strong>Parent</strong>, taken in from parents and authority figures; <strong>Adult</strong>, responding to the here and now; and <strong>Child</strong>, replayed from our own childhood. The egogram uses the <strong>functional model</strong>, which divides Parent and Child into two each according to how they are used, giving five.</p>
+  <div id="notes"></div>
+  <h3>Why it matters in counselling</h3>
+  <p>Noticing which ego state you and your client are speaking from helps you make sense of <strong>transactions</strong>. Complementary transactions keep a conversation flowing, crossed transactions stop it, and ulterior transactions carry a hidden message. Knowing your own egogram helps you notice when you are being pulled into, say, rescuing Nurturing Parent or people-pleasing Adapted Child.</p>
+  <p class="muted" style="font-size:15px">Based on Dusay, J. (1972) Egograms and the constancy hypothesis, <em>Transactional Analysis Journal</em> 2(3).</p>
+</div>
+
+<script>
+{
+const S=[
+ {k:"CP",n:"Critical Parent",c:"var(--cp)",d:"Sets rules, standards and limits. Says “should”, “must” and “never”.",
+  plus:"Protects, sets boundaries, stands up for what's right.",minus:"Criticises, judges, bosses, moralises."},
+ {k:"NP",n:"Nurturing Parent",c:"var(--np)",d:"Cares for, comforts and encourages others.",
+  plus:"Supports, reassures, looks after people.",minus:"Smothers, rescues, does for people what they could do themselves."},
+ {k:"A",n:"Adult",c:"var(--a)",d:"Deals with the here and now: gathers facts, weighs options, thinks things through.",
+  plus:"Calm, reasoned problem-solving; checks things against reality.",minus:"Detached, cold, all head and no heart."},
+ {k:"FC",n:"Free Child",c:"var(--fc)",d:"Spontaneous, playful, curious and creative; shows feelings openly.",
+  plus:"Fun, energy, creativity, enjoyment.",minus:"Impulsive, careless, self-centred."},
+ {k:"AC",n:"Adapted Child",c:"var(--ac)",d:"How we learned to fit in with what others wanted, or to resist it.",
+  plus:"Polite, cooperative, considerate.",minus:"People-pleasing and over-compliant, or rebellious, sulky, putting things off."}
+];
+const SK="egogram-v1";const $=id=>document.getElementById(id);
+let v=S.map(()=>5);
+try{const s=JSON.parse(localStorage.getItem(SK)||"null");if(Array.isArray(s)&&s.length===5)v=s.map(x=>Math.max(0,Math.min(10,+x||0)))}catch(e){}
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(v))}catch(e){}};
+
+$("labels").innerHTML=S.map(s=>`<span style="color:${s.c}">${s.k}</span>`).join("");
+$("cards").innerHTML=S.map((s,j)=>`<div class="card" style="border-color:${s.c}">
+ <h3><label for="r${j}" style="color:${s.c}">${s.n} (${s.k})</label><span id="v${j}"></span></h3>
+ <p>${s.d}</p><p><strong>Helpful:</strong> ${s.plus}<br><strong>Unhelpful:</strong> ${s.minus}</p>
+ <input type="range" id="r${j}" min="0" max="10" step="1" value="${v[j]}" style="accent-color:${s.c}">
+ <div class="ends"><span>Hardly ever</span><span>A great deal</span></div></div>`).join("");
+$("notes").innerHTML=S.map(s=>`<p><strong style="color:${s.c}">${s.n}:</strong> ${s.d} Helpful forms: ${s.plus.charAt(0).toLowerCase()+s.plus.slice(1)} Unhelpful forms: ${s.minus.charAt(0).toLowerCase()+s.minus.slice(1)}</p>`).join("");
+
+function draw(){
+ $("chart").innerHTML=S.map((s,j)=>`<div class="col"><b style="bottom:calc(${v[j]*10}% + 2px)">${v[j]}</b><i style="height:${v[j]*10}%;background:${s.c}"></i></div>`).join("");
+ S.forEach((s,j)=>{$("v"+j).textContent=v[j]+" / 10";$("r"+j).value=v[j]});
+ const hi=Math.max(...v),lo=Math.min(...v);
+ const names=x=>S.filter((s,j)=>v[j]===x).map(s=>s.n);
+ const list=a=>a.length<2?a[0]:a.slice(0,-1).join(", ")+" and "+a.at(-1);
+ $("summary").textContent=hi===lo?"Your bars are all level. Try setting your most-used and least-used ego states first.":
+  `Your tallest bar is ${list(names(hi))} and your shortest is ${list(names(lo))}.`;
+}
+S.forEach((s,j)=>$("r"+j).addEventListener("input",e=>{v[j]=+e.target.value;save();draw()}));
+$("reset").onclick=()=>{v=S.map(()=>5);save();draw();window.scrollTo(0,0)};
+$("copy").onclick=async()=>{const t="My egogram\n"+S.map((s,j)=>`${s.n} (${s.k}): ${"█".repeat(v[j])}${"░".repeat(10-v[j])} ${v[j]}/10`).join("\n")+"\n"+$("summary").textContent;
+ try{await navigator.clipboard.writeText(t);$("copied").textContent="Copied. Paste it into your notes app to keep it."}catch(e){$("copied").textContent="Copying isn't allowed here. Take a screenshot of the chart instead."}};
+draw();
+}
+</script>
+</body>
+</html>
