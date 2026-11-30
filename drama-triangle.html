@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Drama Triangle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, warm, reflective; a classroom self-awareness exercise, companion to the egogram.
+   IDEA: Karpman's inverted triangle, with Persecutor and Rescuer at the top and Victim at the bottom, and Choy's Winner's Triangle as the way out.
+   PICTURE: the triangle, its corners swelling to each person's pull.
+   COLOUR and TYPE: white / deep ink; red Persecutor, blue Rescuer, amber Victim; green for the Winner's Triangle. Lexend + Atkinson Hyperlegible.
+   LAYOUT: one column: framing, 24 statements, the triangle, the switch, the way out, notes. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#11171b);--ink:light-dark(#1b2329,#e9eef0);--soft:light-dark(#5a666e,#a3b0b7);
+--line:light-dark(#e3e8eb,#26323a);--card:light-dark(#f5f7f8,#18222a);
+--p:light-dark(#c2362b,#ff7a6e);--r:light-dark(#2a5fb8,#7fa8ff);--v:light-dark(#b7791f,#f2b84b);--w:light-dark(#1f7a4d,#5fd39a);
+--pt:light-dark(#fbe6e4,#3a1f1d);--rt:light-dark(#e4ecfa,#1b2640);--vt:light-dark(#fbf0dc,#382c15);--wt:light-dark(#e3f4ea,#15301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,7vw,46px)}h2{font-size:25px;margin-top:36px}h3{font-size:19px}
+.wrap{max-width:680px;margin:0 auto;padding:clamp(20px,4vw,44px) 18px 56px}
+.muted{color:var(--soft)}
+.tri{display:block;width:min(340px,86vw);margin:6px auto 10px}
+.note{background:var(--card);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:16px}
+.note p{margin:.3em 0}
+.item{border-bottom:1px solid var(--line);padding:14px 0}
+.item p{margin:0 0 8px;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opt{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 14px/1.2 Lexend,sans-serif;cursor:pointer;padding:6px}
+.opt.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{font:600 17px Lexend,system-ui,sans-serif;min-height:52px;padding:12px 22px;border-radius:14px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.opt:focus-visible,.sc button:focus-visible{outline:3px solid var(--w);outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 8px}
+.rows{display:grid;gap:12px;margin:8px 0}
+.row .lab{display:flex;justify-content:space-between;font:600 16px Lexend,sans-serif}
+.row .lab span{white-space:nowrap}
+.meter{height:14px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:4px}
+.meter i{display:block;height:100%;border-radius:8px}
+.summary{font:600 19px/1.4 Lexend,sans-serif;margin:14px 0 6px}
+.sc{background:var(--card);border-radius:16px;padding:16px;margin:14px 0}
+.sc p{margin:0 0 10px}
+.sc .bs{display:grid;gap:8px}
+.sc button{min-height:46px;text-align:left;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Lexend,sans-serif;padding:8px 12px;cursor:pointer}
+.sc button.right{border-color:var(--w);background:var(--wt)}
+.sc button.wrong{border-color:var(--line);opacity:.6}
+.sc .fb{margin:10px 0 0;font-size:16px}
+.win{display:grid;gap:12px;margin:12px 0}
+.wcard{border-radius:14px;padding:14px 16px;border-left:7px solid}
+.wcard h3{margin-bottom:.25em}.wcard p{margin:.2em 0;font-size:16px}
+.wcard.me{outline:3px solid var(--w);outline-offset:2px}
+.room{background:var(--wt);border-radius:16px;padding:16px 18px;margin:22px 0}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <svg class="tri" viewBox="0 0 340 270" role="img" aria-label="The Drama Triangle: Persecutor and Rescuer at the top corners, Victim at the bottom">
+    <polygon points="60,50 280,50 170,230" fill="none" stroke="var(--line)" stroke-width="6" stroke-linejoin="round"/>
+    <g font-family="Lexend,sans-serif" font-weight="700" font-size="13" text-anchor="middle">
+      <circle cx="60" cy="50" r="44" fill="var(--pt)" stroke="var(--p)" stroke-width="4"/><text x="60" y="55" fill="var(--p)">Persecutor</text>
+      <circle cx="280" cy="50" r="44" fill="var(--rt)" stroke="var(--r)" stroke-width="4"/><text x="280" y="55" fill="var(--r)">Rescuer</text>
+      <circle cx="170" cy="225" r="44" fill="var(--vt)" stroke="var(--v)" stroke-width="4"/><text x="170" y="230" fill="var(--v)">Victim</text>
+    </g>
+  </svg>
+  <h1>The Drama Triangle</h1>
+  <p>Stephen Karpman's Drama Triangle (1968) describes three roles people step into when a relationship turns into a "game": <strong style="color:var(--p)">Persecutor</strong>, <strong style="color:var(--r)">Rescuer</strong> and <strong style="color:var(--v)">Victim</strong>. This exercise shows which roles pull at you most, how people switch between them, and the way out.</p>
+  <div class="note">
+    <p><strong>Three things to hold in mind</strong></p>
+    <p>These are <strong>roles we step into</strong>, not who we are. Everyone plays all three at times.</p>
+    <p>The capital letters matter. A <strong>Victim</strong> is someone playing a one-down role, not someone who has really been harmed or is struggling.</p>
+    <p><strong>Helping isn't the same as Rescuing.</strong> Rescuing is help that wasn't asked for, or that keeps the other person stuck.</p>
+  </div>
+
+  <h2>How much is this like you?</h2>
+  <p class="muted">Think about your everyday life over the last few months: at home, at work, with friends. Your answers stay on this phone.</p>
+  <div id="items"></div>
+  <div class="actions"><button class="btn" id="go" disabled>See my triangle</button><span class="muted" id="left"></span></div>
+
+  <section id="res" class="hidden">
+    <h2>Your triangle</h2>
+    <svg class="tri" viewBox="0 0 340 270" role="img" aria-label="Your Drama Triangle result" id="mytri"></svg>
+    <div class="rows" id="rows"></div>
+    <p class="summary" id="summary"></p>
+    <p class="muted" style="font-size:15px">0–5: not a strong pull for you. 6–10: you sometimes step into this role. 11–16: this is a strong pull worth noticing.</p>
+
+    <h2>The switch</h2>
+    <p>The triangle isn't about staying in one role. In a game, people <strong>switch</strong> roles, and the switch is the moment things go wrong. The Rescuer who isn't thanked becomes the Victim ("after all I've done"), or turns Persecutor ("you never help yourself"). Try spotting the switch:</p>
+    <div id="scen"></div>
+
+    <h2>The way out: the Winner's Triangle</h2>
+    <p>Acey Choy (1990) described a healthy alternative for each role. The aim isn't to stop caring, having needs or holding standards, but to do each one openly, without the game.</p>
+    <div class="win" id="win"></div>
+
+    <div class="room"><h3>In the room</h3><p style="margin:0">Your tutor may ask you to stand at the corner of the triangle with your strongest pull. Then move to its Winner's Triangle partner and share one thing you'd do differently next time.</p></div>
+
+    <h3>Why it matters in counselling</h3>
+    <p>Clients often arrive in a Victim position and, without meaning to, invite the counsellor to Rescue: giving advice, fixing, working harder than the client. If the counsellor accepts, the client may later switch to Persecutor ("you're not helping") and the counsellor ends up as Victim. Staying in the <strong>Caring</strong> position means trusting the client to think for themselves, agreeing clear contracts, and noticing when you're working harder than they are.</p>
+
+    <div class="actions"><button class="btn" id="copy">Copy my results</button><button class="btn ghost" id="reset">Start again</button></div>
+    <p class="muted" style="font-size:15px" id="copied">To keep this, take a screenshot or tap Copy and paste it into your notes. This link will show your results again on this phone.</p>
+    <p class="muted" style="font-size:14px">Based on Karpman, S. (1968) Fairy tales and script drama analysis, <em>Transactional Analysis Bulletin</em> 7(26); and Choy, A. (1990) The Winner's Triangle, <em>Transactional Analysis Journal</em> 20(1). Statements written for this exercise; it is a learning tool, not a validated test.</p>
+  </section>
+</div>
+
+<script>
+{
+const ROLE={P:{n:"Persecutor",c:"var(--p)",t:"var(--pt)"},R:{n:"Rescuer",c:"var(--r)",t:"var(--rt)"},V:{n:"Victim",c:"var(--v)",t:"var(--vt)"}};
+const ITEMS=[
+["R","I step in to sort out other people's problems before they've asked me to."],
+["P","When something goes wrong, my first thought is whose fault it is."],
+["V","When things get difficult, I tend to wait for someone else to sort them out."],
+["R","I end up doing things for people that they could really do for themselves."],
+["V","I tell myself there's no point trying before I've really tried."],
+["P","I point out other people's mistakes more often than I notice what they did well."],
+["R","I feel uneasy, or a bit lost, when nobody needs me."],
+["V","When people suggest solutions, I find myself saying “Yes, but…”."],
+["P","I lose patience with people who don't do things the way I would."],
+["V","I feel that other people or circumstances decide how my life goes."],
+["R","I find it hard to say no when someone wants my help, even when I'm exhausted."],
+["P","I use sarcasm or a sharp tone when I'm frustrated with someone."],
+["R","I give advice more often than I ask what the other person wants."],
+["V","I spend more time going over what's gone wrong than looking at what I could do about it."],
+["P","I feel justified in being harsh with people who have let me down."],
+["R","I feel hurt or resentful when people don't appreciate what I've done for them."],
+["V","I feel picked on or treated unfairly more than most people."],
+["P","I find myself telling people what they should do."],
+["V","I play down what I can do, so that others step in."],
+["R","I sometimes think I know what's best for someone better than they do."],
+["P","When I've helped someone and they don't change, I end up criticising them."],
+["V","I put off decisions in the hope that someone else will make them for me."],
+["P","Being in control matters a lot to me, and I push back when I'm not."],
+["R","I put other people's needs first so often that my own get forgotten."]];
+const OPT=["Not like me","Sometimes","Often like me"];
+const SCEN=[
+{q:"Jo always covers for a colleague who misses deadlines, staying late to finish his work. One day she snaps at him in front of everyone: “Do I have to do everything round here?”",
+ a:["Rescuer → Persecutor","Victim → Rescuer","Persecutor → Victim"],k:0,
+ f:"Jo starts as Rescuer, doing what her colleague could do himself, then switches to Persecutor when her resentment spills over."},
+{q:"A friend tells you about a problem with her landlord. You suggest idea after idea; she says “Yes, but…” to each. Eventually you sigh, “I don't know why I bother, nobody ever listens to me.”",
+ a:["Persecutor → Rescuer","Rescuer → Victim","Victim → Persecutor"],k:1,
+ f:"You start as Rescuer, offering solutions nobody asked for, and switch to Victim when they're rejected. Your friend's “Yes, but…” is a classic Victim move that keeps the game going."},
+{q:"A client says, “You're the expert, just tell me what to do.” The counsellor gives clear advice. Next session the client says, “I tried what you said and it made everything worse.”",
+ a:["Client: Victim → Persecutor","Client: Rescuer → Victim","Client: Persecutor → Rescuer"],k:0,
+ f:"The client invites a Rescue from a Victim position, then switches to Persecutor. The counsellor, who accepted the Rescuer role, is now pulled towards Victim."}];
+const WIN={V:{n:"Vulnerable",from:"Victim",d:"Owns their feelings and needs, and asks directly for help, while still using their own ability to think and act.",tip:"Try: “I'm struggling with this. Could you help me think it through?” rather than waiting to be rescued."},
+R:{n:"Caring",from:"Rescuer",d:"Cares without taking over. Helps when asked, does no more than their share, and trusts others to think for themselves.",tip:"Try: “What would be helpful?” before offering anything, and notice when you're working harder than the other person."},
+P:{n:"Assertive",from:"Persecutor",d:"States needs, standards and boundaries clearly, without blaming or punishing.",tip:"Try: “I need the report by Friday. What will help you get it done?” rather than criticising afterwards."}};
+const SK="drama-triangle-v1";const $=id=>document.getElementById(id);
+let ans=new Array(ITEMS.length).fill(null),sc=new Array(SCEN.length).fill(null);
+try{const s=JSON.parse(localStorage.getItem(SK)||"null");if(s&&Array.isArray(s.a)&&s.a.length===ITEMS.length){ans=s.a;if(Array.isArray(s.s))sc=s.s}}catch(e){}
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify({a:ans,s:sc}))}catch(e){}};
+
+$("items").innerHTML=ITEMS.map((it,i)=>`<div class="item"><p>${i+1}. ${it[1]}</p><div class="opts" role="group" aria-label="Statement ${i+1}">${OPT.map((o,v)=>`<button class="opt" data-i="${i}" data-v="${v}">${o}</button>`).join("")}</div></div>`).join("");
+function marks(){document.querySelectorAll(".opt").forEach(b=>{const on=ans[+b.dataset.i]===+b.dataset.v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ const n=ans.filter(x=>x===null).length;$("go").disabled=n>0;$("left").textContent=n?`${n} still to answer`:""}
+$("items").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;ans[+b.dataset.i]=+b.dataset.v;save();marks();if(!$("res").classList.contains("hidden"))results(false)});
+
+function scores(){const s={P:0,R:0,V:0};ITEMS.forEach((it,i)=>s[it[0]]+=ans[i]||0);return s}
+const band=x=>x>=11?"strong pull":x>=6?"sometimes":"not a strong pull";
+function results(scroll){const s=scores();const ks=["P","R","V"];
+ const pos={P:[60,50],R:[280,50],V:[170,225]};
+ $("mytri").innerHTML=`<polygon points="60,50 280,50 170,225" fill="none" stroke="var(--line)" stroke-width="6" stroke-linejoin="round"/><g font-family="Lexend,sans-serif" font-weight="700" text-anchor="middle">${ks.map(k=>{const[x,y]=pos[k],r=18+s[k]*1.6;return `<circle cx="${x}" cy="${y}" r="${r}" fill="${ROLE[k].c}" opacity=".9"/><text x="${x}" y="${y+6}" font-size="17" fill="var(--bg)">${s[k]}</text><text x="${x}" y="${k==="V"?y+r+20:y-r-8}" font-size="15" fill="${ROLE[k].c}">${ROLE[k].n}</text>`}).join("")}</g>`;
+ $("mytri").setAttribute("viewBox","0 -40 340 330");
+ $("rows").innerHTML=ks.map(k=>`<div class="row"><div class="lab"><span style="color:${ROLE[k].c}">${ROLE[k].n}</span><span>${s[k]} / 16 <span class="muted" style="font-weight:400">(${band(s[k])})</span></span></div><div class="meter"><i style="width:${s[k]/16*100}%;background:${ROLE[k].c}"></i></div></div>`).join("");
+ const max=Math.max(s.P,s.R,s.V);const top=ks.filter(k=>s[k]===max);
+ const names=top.map(k=>ROLE[k].n);
+ $("summary").textContent=max===0?"None of these roles is a strong pull for you right now.":
+  top.length===1?`Your strongest pull is towards ${names[0]}.`:`Your strongest pulls are equal: ${names.join(" and ")}.`;
+ $("win").innerHTML=["V","R","P"].map(k=>`<div class="wcard${top.includes(k)&&max>0?" me":""}" style="border-color:var(--w);background:var(--wt)"><h3><span style="color:${ROLE[k].c}">${WIN[k].from}</span> → <span style="color:var(--w)">${WIN[k].n}</span></h3><p>${WIN[k].d}</p><p><em>${WIN[k].tip}</em></p>${top.includes(k)&&max>0?'<p style="font-weight:700">This is the move for your strongest pull.</p>':""}</div>`).join("");
+ $("res").classList.remove("hidden");if(scroll)$("res").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+
+function scen(){$("scen").innerHTML=SCEN.map((s,i)=>`<div class="sc"><p>${s.q}</p><div class="bs">${s.a.map((a,j)=>`<button data-s="${i}" data-j="${j}" class="${sc[i]===null?"":j===s.k?"right":"wrong"}">${a}</button>`).join("")}</div><p class="fb">${sc[i]===null?"":(sc[i]===s.k?"<strong>Yes.</strong> ":"<strong>Not quite.</strong> ")+s.f}</p></div>`).join("")}
+$("scen").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sc[+b.dataset.s]=+b.dataset.j;save();scen()});
+
+$("go").onclick=()=>results(true);
+$("reset").onclick=()=>{ans=ans.map(()=>null);sc=sc.map(()=>null);save();marks();scen();$("res").classList.add("hidden");window.scrollTo(0,0)};
+$("copy").onclick=async()=>{const s=scores();const t=`My Drama Triangle\nPersecutor ${s.P}/16 (${band(s.P)})\nRescuer ${s.R}/16 (${band(s.R)})\nVictim ${s.V}/16 (${band(s.V)})\n${$("summary").textContent}\nWinner's Triangle: Victim → Vulnerable, Rescuer → Caring, Persecutor → Assertive.`;
+ try{await navigator.clipboard.writeText(t);$("copied").textContent="Copied. Paste it into your notes app to keep it."}catch(e){$("copied").textContent="Copying isn't allowed here. Take a screenshot instead."}};
+marks();scen();if(ans.every(x=>x!==null))results(false);
+}
+</script>
+</body>
+</html>
